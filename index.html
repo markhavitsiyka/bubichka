@@ -1,0 +1,177 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для любимого мужчины ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #10152b;
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+}
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#f9b4d0 1px, transparent 1px);
+  background-size: 45px 45px, 70px 70px;
+  background-position: 0 0, 20px 30px;
+  opacity: .45;
+  animation: sparkle 4s infinite alternate;
+}
+@keyframes sparkle {
+  from { opacity: .2; }
+  to { opacity: .65; }
+}
+.snow {
+  position: absolute;
+  top: -20px;
+  color: white;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  width: 100%;
+}
+.pixel-heart {
+  font-size: 75px;
+  color: #ff638f;
+  text-shadow: 5px 5px #a52e65;
+  animation: beat 1s infinite;
+  margin-bottom: 35px;
+}
+@keyframes beat {
+  50% { transform: scale(1.15); }
+}
+h1 {
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1.9;
+  color: #ffc4d8;
+  text-shadow: 3px 3px #8e3764;
+  margin-bottom: 20px;
+}
+.subtitle {
+  font-size: 10px;
+  line-height: 2.2;
+  color: #c8d6ff;
+  margin-bottom: 45px;
+}
+button {
+  font-family: inherit;
+  border: 3px solid #ff9cbd;
+  background: #e94e85;
+  color: white;
+  padding: 19px 22px;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 5px 5px #8d315c;
+  transition: .15s;
+}
+button:active {
+  transform: translate(4px,4px);
+  box-shadow: 1px 1px #8d315c;
+}
+.footer {
+  margin-top: 45px;
+  font-size: 8px;
+  color: #8795c4;
+}
+.hidden {
+  display: none !important;
+}
+#game {
+  line-height: 2.2;
+}
+#game p {
+  font-size: 12px;
+  color: #ffd3e2;
+  margin: 30px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div class="stars"></div>
+
+  <div class="content" id="start">
+    <div class="pixel-heart">♥</div>
+    <h1>Для любимого мужчины</h1>
+    <div class="subtitle">
+      ✦ 25 ДЕКАБРЯ ✦<br>
+      У меня есть кое-что<br>
+      особенное для тебя...
+    </div>
+    <button onclick="startGame()">▶ START GAME</button>
+    <div class="footer">MADE WITH LOVE ♡</div>
+  </div>
+
+  <div class="content hidden" id="game">
+    <div class="pixel-heart">♥</div>
+    <h1>Привет, любимый!</h1>
+    <p>Я приготовила для тебя маленькое приключение.</p>
+    <p>Ты готов узнать, насколько сильно ты мне дорог?</p>
+    <button onclick="nextStep()">ДА, ГОТОВ ♥</button>
+  </div>
+
+  <div class="content hidden" id="final">
+    <div class="pixel-heart">♥</div>
+    <h1>Я ТЕБЯ ЛЮБЛЮ!</h1>
+    <p>Ты — моё самое любимое приключение.</p>
+    <p>С Новым годом, мой родной! ♡</p>
+  </div>
+</div>
+
+<script>
+function startGame() {
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+}
+function nextStep() {
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('final').classList.remove('hidden');
+}
+
+// Новогодний снег
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.textContent = '❄';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.animationDuration = (4 + Math.random() * 7) + 's';
+  snow.style.animationDelay = (-Math.random() * 10) + 's';
+  snow.style.fontSize = (8 + Math.random() * 12) + 'px';
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
+```
