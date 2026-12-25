@@ -1,177 +1,154 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Для любимого мужчины ❤️</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#173b4a"><title>Для любимого мужчины ❤️</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #10152b;
-  color: white;
-  font-family: 'Press Start 2P', monospace;
-  overflow: hidden;
-}
-.screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  text-align: center;
-  position: relative;
-}
-.stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(#fff 1px, transparent 1px),
-    radial-gradient(#f9b4d0 1px, transparent 1px);
-  background-size: 45px 45px, 70px 70px;
-  background-position: 0 0, 20px 30px;
-  opacity: .45;
-  animation: sparkle 4s infinite alternate;
-}
-@keyframes sparkle {
-  from { opacity: .2; }
-  to { opacity: .65; }
-}
-.snow {
-  position: absolute;
-  top: -20px;
-  color: white;
-  animation: fall linear infinite;
-  pointer-events: none;
-}
-@keyframes fall {
-  to { transform: translateY(110vh) rotate(360deg); }
-}
-.content {
-  position: relative;
-  z-index: 2;
-  max-width: 420px;
-  width: 100%;
-}
-.pixel-heart {
-  font-size: 75px;
-  color: #ff638f;
-  text-shadow: 5px 5px #a52e65;
-  animation: beat 1s infinite;
-  margin-bottom: 35px;
-}
-@keyframes beat {
-  50% { transform: scale(1.15); }
-}
-h1 {
-  font-size: clamp(19px, 5vw, 27px);
-  line-height: 1.9;
-  color: #ffc4d8;
-  text-shadow: 3px 3px #8e3764;
-  margin-bottom: 20px;
-}
-.subtitle {
-  font-size: 10px;
-  line-height: 2.2;
-  color: #c8d6ff;
-  margin-bottom: 45px;
-}
-button {
-  font-family: inherit;
-  border: 3px solid #ff9cbd;
-  background: #e94e85;
-  color: white;
-  padding: 19px 22px;
-  font-size: 12px;
-  cursor: pointer;
-  box-shadow: 5px 5px #8d315c;
-  transition: .15s;
-}
-button:active {
-  transform: translate(4px,4px);
-  box-shadow: 1px 1px #8d315c;
-}
-.footer {
-  margin-top: 45px;
-  font-size: 8px;
-  color: #8795c4;
-}
-.hidden {
-  display: none !important;
-}
-#game {
-  line-height: 2.2;
-}
-#game p {
-  font-size: 12px;
-  color: #ffd3e2;
-  margin: 30px 0;
-}
-</style>
-</head>
-<body>
+:root{--cream:#fff4dc;--ink:#29434a;--pink:#ff7897;--gold:#ffd77b}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#142c3b;color:var(--cream);font-family:Georgia,'Trebuchet MS',sans-serif;touch-action:none}#app{position:relative;width:100%;height:100%;min-height:100dvh;background:radial-gradient(ellipse at 50% 30%,#315d66,#142c3b 75%);overflow:hidden}#gameCanvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}#hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 12px;pointer-events:none;z-index:3;gap:8px}.pill{background:linear-gradient(180deg,#fff8e8f2,#f3dfc5ed);color:#563b43;border:3px solid #9c6b5d;border-radius:13px;padding:9px 12px;box-shadow:0 4px 0 #543b43,0 6px 12px #0005;font-weight:bold;font-size:14px;text-shadow:0 1px #fff;white-space:nowrap}.pill small{display:block;font-size:10px;color:#87615b;margin-top:2px}.rightHud{display:flex;gap:7px;align-items:flex-start}.iconBtn{pointer-events:auto;border:3px solid #9c6b5d;border-radius:12px;background:#fff2d9;color:#69494b;padding:8px 10px;font-size:17px;box-shadow:0 4px 0 #543b43}.screen{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(#102a36a8,#102a36c9);overflow:auto}.panel{pointer-events:auto;width:min(520px,100%);max-height:90dvh;overflow:auto;text-align:center;padding:25px 22px;background:linear-gradient(145deg,#fff5dd,#f3dcbf);color:#68484a;border:5px solid #9b6959;border-radius:18px;box-shadow:0 9px 0 #523b42,0 18px 45px #0007;position:relative}.panel:before{content:'✦  ✧  ✦';display:block;color:#d99a61;letter-spacing:12px;font-size:17px;margin-bottom:10px}.panel h1{font-size:clamp(24px,6vw,38px);line-height:1.15;color:#b94d68;margin:5px 0 12px;text-shadow:2px 2px #f7c6bd}.panel p{font-size:16px;line-height:1.55;margin:10px 0}.sub{color:#98736a;font-size:13px!important}.mainBtn{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;border-bottom:5px solid #a53f5c;background:linear-gradient(#ff91a9,#ed6388);color:white;border-radius:13px;padding:14px 22px;font-size:16px;font-weight:bold;box-shadow:0 5px 14px #a94b5b44;margin:10px 4px;cursor:pointer}.mainBtn:active{transform:translateY(3px);border-bottom-width:2px}.secondary{background:linear-gradient(#f6d38b,#e6aa62);border-bottom-color:#a8733e;color:#65443b}.hidden{display:none!important}#controls{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;z-index:4;pointer-events:none}.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:43px 43px 43px;gap:3px;pointer-events:auto}.pad button,.action{border:2px solid #f8dcae;background:linear-gradient(#fff0ceee,#d9a875ee);color:#69463d;border-radius:12px;box-shadow:0 4px 0 #68463e;font-size:21px;font-weight:bold;touch-action:none}.pad button:active,.action:active{transform:translateY(3px);box-shadow:0 1px 0 #68463e}.pad .up{grid-column:2;grid-row:1}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}.action{pointer-events:auto;width:86px;height:67px;font-size:14px;line-height:1.2;border-radius:18px;background:linear-gradient(#ffb2bf,#ed718e);color:#713b4c}.hint{position:absolute;bottom:116px;left:50%;transform:translateX(-50%);z-index:3;background:#fff0d9ed;color:#63484a;border:2px solid #b27b66;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:bold;white-space:nowrap;box-shadow:0 3px 0 #68463e;pointer-events:none}.reasonNum{font-size:13px;color:#c27c61;font-weight:bold;letter-spacing:2px}.reasonText{font-size:23px!important;font-weight:bold;color:#a74363;line-height:1.4!important;margin:20px 0!important}.letter{text-align:left;white-space:pre-line;font-size:15px!important;line-height:1.65!important}.progress{height:8px;border-radius:10px;background:#d8bda5;overflow:hidden;margin:8px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ed6e91,#f4bd70);width:0;transition:width .3s}.toast{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:6;background:#fff1d9;color:#754d4a;padding:9px 15px;border-radius:18px;border:2px solid #bd8c69;font-weight:bold;box-shadow:0 3px 0 #65483e;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}@media(min-width:800px){#controls{max-width:850px;left:50%;right:auto;width:calc(100% - 40px);transform:translateX(-50%)}.pad button{width:54px;height:48px}.pad{grid-template-columns:54px 54px 54px;grid-template-rows:48px 48px 48px}}
 
-<div class="screen">
-  <div class="stars"></div>
+/* Original three-slide romantic intro, preserved before and after the game. */
+#introLayer{position:fixed;inset:0;z-index:30;background:#10152b;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Press Start 2P',monospace;text-align:center;padding:24px}
+#introLayer.hidden{display:none!important}
+.introStars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f9b4d0 1px,transparent 1px);background-size:45px 45px,70px 70px;background-position:0 0,20px 30px;opacity:.45;animation:introSparkle 4s infinite alternate}
+@keyframes introSparkle{from{opacity:.2}to{opacity:.65}}
+.introSnow{position:absolute;top:-24px;color:white;animation:introFall linear infinite;pointer-events:none;z-index:1}
+@keyframes introFall{to{transform:translateY(110vh) rotate(360deg)}}
+.introContent{position:relative;z-index:2;max-width:420px;width:100%;animation:introAppear .55s ease both}
+@keyframes introAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.introHeart{font-size:75px;color:#ff638f;text-shadow:5px 5px #a52e65;animation:introBeat 1s infinite;margin-bottom:30px}
+@keyframes introBeat{50%{transform:scale(1.15)}}
+.introContent h1{font-family:'Press Start 2P',monospace;font-size:clamp(19px,5vw,27px);line-height:1.9;color:#ffc4d8;text-shadow:3px 3px #8e3764;margin:0 0 20px}
+.introSubtitle{font-size:10px;line-height:2.2;color:#c8d6ff;margin:0 0 34px}
+.introContent p{font-family:'Press Start 2P',monospace;font-size:12px;line-height:2.2;color:#ffd3e2;margin:22px 0}
+.introBtn{font-family:'Press Start 2P',monospace;border:3px solid #ff9cbd;background:#e94e85;color:white;padding:17px 18px;font-size:10px;line-height:1.8;cursor:pointer;box-shadow:5px 5px #8d315c;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.introBtn:active{transform:translate(4px,4px);box-shadow:1px 1px #8d315c}
+.introFooter{margin-top:35px;font-size:8px;color:#8795c4}
+#introTwo{display:none}
+#introLayer.showSecond #introOne{display:none}
+#introLayer.showSecond #introTwo{display:block}
+.legacyFinal{background:#10152b!important;color:white!important;font-family:'Press Start 2P',monospace!important;z-index:10}
+.legacyFinal .introContent{max-height:90dvh;overflow:auto;padding:12px 4px}
+.legacyFinal .introContent h1{font-size:clamp(19px,5vw,27px)}
+.legacyFinal .introContent p{font-size:10px;line-height:2.2}
+.legacyFinal .letter{font-family:Georgia,serif!important;font-size:15px!important;line-height:1.65!important;color:#ffe3ed!important;text-align:left!important;white-space:pre-line;margin:20px auto!important;max-width:520px}
+@media(max-height:650px){#introLayer{padding:12px}.introHeart{font-size:56px;margin-bottom:14px}.introSubtitle{margin-bottom:18px}.introContent p{margin:12px 0}.introFooter{margin-top:18px}}
 
-  <div class="content" id="start">
-    <div class="pixel-heart">♥</div>
+</style></head><body>
+<div id="introLayer">
+  <div class="introStars"></div>
+  <div class="introContent" id="introOne">
+    <div class="introHeart">♥</div>
     <h1>Для любимого мужчины</h1>
-    <div class="subtitle">
-      ✦ 25 ДЕКАБРЯ ✦<br>
-      У меня есть кое-что<br>
-      особенное для тебя...
-    </div>
-    <button onclick="startGame()">▶ START GAME</button>
-    <div class="footer">MADE WITH LOVE ♡</div>
+    <div class="introSubtitle">✦ 25 ДЕКАБРЯ ✦<br>У меня есть кое-что<br>особенное для тебя...</div>
+    <button class="introBtn" id="introStartBtn" type="button">▶ START GAME</button>
+    <div class="introFooter">MADE WITH LOVE ♡</div>
   </div>
-
-  <div class="content hidden" id="game">
-    <div class="pixel-heart">♥</div>
+  <div class="introContent" id="introTwo">
+    <div class="introHeart">♥</div>
     <h1>Привет, любимый!</h1>
     <p>Я приготовила для тебя маленькое приключение.</p>
     <p>Ты готов узнать, насколько сильно ты мне дорог?</p>
-    <button onclick="nextStep()">ДА, ГОТОВ ♥</button>
-  </div>
-
-  <div class="content hidden" id="final">
-    <div class="pixel-heart">♥</div>
-    <h1>Я ТЕБЯ ЛЮБЛЮ!</h1>
-    <p>Ты — моё самое любимое приключение.</p>
-    <p>С Новым годом, мой родной! ♡</p>
+    <button class="introBtn" id="introReadyBtn" type="button">ДА, ГОТОВ ♥</button>
   </div>
 </div>
-
+<div id="app"><canvas id="gameCanvas" aria-label="Пиксельный зимний игровой мир"></canvas>
+<div id="hud" class="hidden"><div class="pill" id="count">❤️ 0/30<small>СОБРАНО СЕРДЕЧЕК</small><div class="progress"><i id="bar"></i></div></div><div class="rightHud"><div class="pill" id="worldName">🎄 Новогодний городок</div><button class="iconBtn" id="collectionBtn" aria-label="Коллекция">📖</button></div></div>
+<div id="toast" class="toast"></div><div id="hint" class="hint hidden">Подойди ближе к сердечку</div>
+<div id="controls" class="hidden"><div class="pad"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div><button class="action" id="findBtn">♡<br>НАЙТИ</button></div>
+<section id="startScreen" class="screen hidden"><div class="panel"><h1>30 причин, почему я тебя люблю</h1><button class="mainBtn" id="startBtn" type="button">Начать приключение ✨</button></div></section>
+<section id="reasonScreen" class="screen hidden"><div class="panel"><div style="font-size:48px">💗</div><div class="reasonNum" id="reasonNum">ПРИЧИНА №1</div><p class="reasonText" id="reasonText"></p><button class="mainBtn" id="reasonOk">Продолжить путешествие</button></div></section>
+<section id="collectionScreen" class="screen hidden"><div class="panel"><div style="font-size:38px">📖💞</div><h1>Наши 30 причин</h1><p id="collectionSummary" class="sub"></p><div id="collectionList" style="text-align:left;font-size:14px;line-height:1.6"></div><button class="mainBtn" id="collectionClose">Назад в игру</button></div></section>
+<section id="finalScreen" class="screen hidden legacyFinal"><div class="introStars"></div><div class="introContent"><div class="introHeart">♥</div><h1>Я ТЕБЯ ЛЮБЛЮ!</h1><p>Ты — моё самое любимое приключение.</p><p>С Новым годом, мой родной! ♡</p><button class="introBtn" id="letterBtn" type="button">ОТКРЫТЬ ПИСЬМО 💌</button><div id="letterWrap" class="hidden"><p class="letter" id="letterText"></p><p style="text-align:center;font-size:24px">💗❄️🫶</p></div></div></section>
+</div>
 <script>
-function startGame() {
-  document.getElementById('start').classList.add('hidden');
-  document.getElementById('game').classList.remove('hidden');
+(()=>{'use strict';
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#173b4a');tg.setBackgroundColor('#173b4a');}catch(e){}}
+const reasons=["Люблю твою улыбку","Люблю твои глаза","Люблю твой характер","Люблю тебя за то что рядом с тобой мне спокойно","Люблю твои объятия","Люблю твои шутки","Люблю твою заботу","Люблю твой смех","Люблю когда ты называешь меня ласково","Люблю то чувство счастья когда вижу твои сообщения","Люблю просыпаться и знать что ты есть в моей жизни","Люблю твои милые привычки","Люблю твою искренность","Люблю когда ты берёшь меня за руку","Люблю наши разговоры обо всем на свете","Люблю даже наше молчание","Люблю наши общие воспоминания","Люблю чувствовать себя нужной тебе","Люблю быть любимой","Люблю твою доброту","Люблю твою нежность","Люблю представлять наше будущее","Люблю ощущение что у нас есть своя маленькая история","Люблю твой запах","люблю когда ты появляешься и всё вокруг становится ярче","люблю то что ты стал частью моей жизни","Люблю когда мы дурачимся","Люблю каждую секунду в которой есть ты","Люблю то что мне хочется выбирать тебя снова и снова","Люблю тебя не только за хорошие моменты но и за то что мы можем проходить трудности вместе"];
+const letter="С новым годом биба🎅❄️\nЭто наш второй новый год и  первый новый год в живую. пусть он и не громкий,не яркий и без большого стола,но я рада и благодарна, что мы рядом.\nЭтот год был не лёгким.. мы справились со множеством трудностей, надеюсь, что и дальше мы будем справляться со всем и будем всегда рядом друг с другом. Хочу чтоб мы никогда не ругались сильно, чтоб мы всегда мирились так же быстро, хочу чтоб наши отношения оставались тёплыми,нежными сквозь года. я очень рада что ты появился в моей жизни, рада что чувствую себя любимой и надеюсь,что ты тоже чувствуешь мою любовь .\nЖелаю нам не ругаться, много любви, денег и чтоб не было проблем. Еще раз с Новым Годом биба☃️🫶 Я тебя очень сильно люблю мой чебуречек🍪 💗";
+const pathY=[16,17,16,18,17,16,18,17,16,17,18,16,17,16,18,17,16,18,17,16,17,18,16,17,18,16,17,16,18,17,16,17,18,17,16,18,17,16,18,17,16,17,18,16,17,16];
+const themes=[
+{name:'🎄 Новогодний городок',ground:'#78a96c',ground2:'#8fc47b',path:'#d9c69b',path2:'#f0dfb8',water:'#65b8ca',accent:'#d94f64',tree:'#286b4e',snow:true},
+{name:'🍬 Пряничное королевство',ground:'#e9b77f',ground2:'#f5cc98',path:'#f5dfbd',path2:'#fff0d5',water:'#8a4a46',accent:'#e34f68',tree:'#d75b69',snow:false},
+{name:'❄️ Волшебный зимний сад',ground:'#79bfc2',ground2:'#a3d8d4',path:'#d9edf0',path2:'#f4f3ec',water:'#5a9dc0',accent:'#df8db5',tree:'#498d91',snow:true}
+];
+const W=46,H=34,T=32,canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+let vw=0,vh=0,dpr=1,scale=1,lastSaved=0,camera={x:0,y:0},player={x:W*T/2,y:H*T/2,speed:2.5,dir:'down',step:0},world=0,found=[],hearts=[],decor=[],blocked=new Set(),keys={},active=false,near=null,toastTimer;
+const $=id=>document.getElementById(id);const saveKey='bubichka_love_adventure_v1';
+function load(){try{const s=JSON.parse(localStorage.getItem(saveKey)||'{}');found=Array.isArray(s.found)?s.found.filter(n=>Number.isInteger(n)&&n>=0&&n<30):[];world=Math.min(2,Math.floor(found.length/10));player=s.player&&Number.isFinite(s.player.x)?{...player,...s.player}:player;player.x=Math.max(40,Math.min(W*T-40,player.x));player.y=Math.max(40,Math.min(H*T-40,player.y));}catch(e){found=[];world=0}}
+function save(force=false){let now=Date.now();if(!force&&now-lastSaved<650)return;lastSaved=now;try{localStorage.setItem(saveKey,JSON.stringify({found,world,player:{x:player.x,y:player.y,dir:player.dir}}))}catch(e){}}
+function seeded(n){let x=(n*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function key(x,y){return x+','+y}function blockedAt(x,y){return blocked.has(key(Math.floor(x/T),Math.floor(y/T)))}
+function buildWorld(){const r=seeded(918+world*117);blocked=new Set();decor=[];hearts=[];
+// Walkable paths meander through each map, with themed clearings and decorated borders.
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let edge=x<2||y<2||x>W-3||y>H-3;if(edge)blocked.add(key(x,y));}
+for(let x=1;x<W-1;x++){let py=pathY[x];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)blocked.delete(key(x+dx,py+dy));}
+for(let y=2;y<H-2;y++){let px=[8,37,22][world]+Math.round(Math.sin(y*.43)*3);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)blocked.delete(key(px+dx,y+dy));}
+// Scenic clearings around buildings and landmarks
+const clearings=world===0?[[7,7,5,4],[19,6,6,4],[34,8,6,5],[12,26,5,4],[31,26,6,4]]:world===1?[[8,7,7,5],[23,7,8,5],[36,23,6,5],[11,26,6,4],[28,27,6,4]]:[[7,8,6,5],[21,6,7,5],[36,8,6,5],[11,26,6,4],[31,26,7,4]];
+for(const [cx,cy,rx,ry] of clearings)for(let y=cy-ry;y<=cy+ry;y++)for(let x=cx-rx;x<=cx+rx;x++)if(x>1&&y>1&&x<W-2&&y<H-2)blocked.delete(key(x,y));
+// Place decorative objects, avoiding paths and creating dense, varied scenery.
+for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){if(Math.abs(y-pathY[x])<2)continue;let vpath=[8,37,22][world]+Math.round(Math.sin(y*.43)*3);if(Math.abs(x-vpath)<2)continue;if(blocked.has(key(x,y))&&r()<.42)continue;let roll=r();if(roll<.105){let type=world===0?'pine':world===1?'candyTree':'blossom';decor.push({x:x*T+16,y:y*T+20,type,seed:r()});blocked.add(key(x,y));}else if(roll<.145){decor.push({x:x*T+16,y:y*T+20,type:world===1?'cookieRock':'bush',seed:r()});if(r()<.65)blocked.add(key(x,y));}else if(roll<.16){decor.push({x:x*T+16,y:y*T+20,type:'flower',seed:r()});}}
+// Landmark buildings / features, placed as illustrated pixel-art clusters.
+let buildings=world===0?[[7,7,'cottage'],[20,6,'shop'],[34,8,'cottage'],[12,26,'cabin'],[32,26,'cottage']]:world===1?[[8,7,'ginger'],[24,7,'candyHouse'],[36,23,'ginger'],[11,26,'cookieShop'],[29,27,'ginger']]:[[7,8,'glasshouse'],[22,6,'icePalace'],[36,8,'glasshouse'],[11,26,'gazebo'],[32,26,'glasshouse']];
+for(const [bx,by,type] of buildings){decor.push({x:bx*T+16,y:by*T+20,type,seed:r()});for(let yy=by-1;yy<by+3;yy++)for(let xx=bx-1;xx<bx+3;xx++)blocked.add(key(xx,yy));for(let yy=by;yy<by+3;yy++)for(let xx=bx;xx<bx+3;xx++)blocked.delete(key(xx,yy));}
+// Distinct bridges and water ribbon accents
+for(let i=0;i<5;i++){let x=4+i*9,y=world===0?11+(i%2)*11:world===1?10+(i%2)*12:12+(i%2)*10;decor.push({x:x*T+16,y:y*T+16,type:'bridge',seed:r()});}
+// Exactly ten widely spaced heart locations per realm, on accessible ground.
+let placed=[];let attempts=0;while(placed.length<10&&attempts++<5000){let x=3+Math.floor(r()*(W-6)),y=3+Math.floor(r()*(H-6));let px=x*T+16,py=y*T+20;if(blocked.has(key(x,y))||Math.abs(y-pathY[x])<2||placed.some(p=>Math.hypot(p.x-px,p.y-py)<145))continue;if(decor.some(d=>Math.abs(d.x-px)<40&&Math.abs(d.y-py)<40&&['cottage','shop','ginger','candyHouse','cookieShop','icePalace','glasshouse','gazebo'].includes(d.type)))continue;placed.push({x:px,y:py,id:world*10+placed.length,phase:r()*6});}
+// Fallback grid points if dense random scenery made a rare seed difficult.
+for(let y=4;placed.length<10&&y<H-3;y+=4)for(let x=4;x<W-3&&placed.length<10;x+=5){if(!blocked.has(key(x,y))&&!placed.some(p=>Math.hypot(p.x-(x*T+16),p.y-(y*T+20))<120))placed.push({x:x*T+16,y:y*T+20,id:world*10+placed.length,phase:r()*6});}
+hearts=placed.slice(0,10).map((p,i)=>({...p,id:world*10+i}));
 }
-function nextStep() {
-  document.getElementById('game').classList.add('hidden');
-  document.getElementById('final').classList.remove('hidden');
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=window.innerWidth;vh=window.innerHeight;canvas.width=Math.floor(vw*dpr);canvas.height=Math.floor(vh*dpr);canvas.style.width=vw+'px';canvas.style.height=vh+'px';scale=Math.min(vw/(900),vh/(620));scale=Math.max(.45,scale);}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+function tile(x,y,c){rect(x*T,y*T,T,T,c)}
+function drawTree(x,y,type,seed){ctx.save();ctx.translate(Math.round(x),Math.round(y));if(type==='pine'){rect(-5,4,10,17,'#704b38');rect(-15,-9,30,10,'#28664a');rect(-12,-20,24,12,'#347d56');rect(-8,-29,16,10,'#4a9661');rect(-15,-4,5,4,'#eaf6e8');rect(8,-18,5,4,'#eaf6e8');rect(-2,-32,4,4,'#ffd36d');if(seed>.5){rect(-11,-13,4,4,'#df5367');rect(6,-3,4,4,'#ffd36d');}}else if(type==='candyTree'){rect(-5,4,10,17,'#8b493f');rect(-15,-8,30,13,'#d65b6d');rect(-12,-20,24,12,'#f08a91');rect(-8,-29,16,10,'#ffd48c');rect(-14,-3,5,4,'#fff0d5');rect(8,-16,5,4,'#fff0d5');rect(-2,-32,4,4,'#fff3d1');}else{rect(-4,3,8,17,'#8d6a62');rect(-17,-12,34,18,'#4e9292');rect(-12,-24,24,14,'#83c8c0');rect(-6,-32,12,10,'#d98fb8');for(let i=0;i<5;i++)rect(-14+i*6,-16+(i%2)*5,4,4,['#f8d5e3','#fff0cf','#e9a9ca'][i%3]);}ctx.restore();}
+function drawBush(x,y,type){ctx.save();ctx.translate(Math.round(x),Math.round(y));let c=type==='cookieRock'?'#9b5946':world===2?'#4e9696':'#477f4e';rect(-13,-4,26,14,c);rect(-9,-11,18,9,c);rect(-11,-3,5,4,world===1?'#f8d7ad':'#e7f3e9');rect(6,-8,5,4,world===1?'#f8d7ad':'#e7f3e9');if(world===1){rect(-4,-6,5,5,'#e6a24f');rect(5,0,4,4,'#f7d7ac');}else{rect(-7,-2,4,4,'#e65f79');rect(5,-5,4,4,'#ffd77b');}ctx.restore();}
+function drawBuilding(d){let x=Math.round(d.x),y=Math.round(d.y);ctx.save();ctx.translate(x,y);let candy=world===1,ice=world===2;let wall=candy?'#d98572':ice?'#9bd3d5':'#bd7957',roof=candy?'#9b4e4d':ice?'#568eaa':'#8c4b45';rect(-31,-8,62,43,'#573e43');rect(-28,-12,56,43,wall);rect(-34,-18,68,12,roof);rect(-27,-25,54,8,candy?'#fff0d6':ice?'#eafcff':'#f8f3e5');rect(-18,-2,12,13,'#ffd77b');rect(8,-2,12,13,'#ffd77b');rect(-5,12,11,19,candy?'#70433f':ice?'#5b8da4':'#70433f');rect(-2,17,3,3,'#ffe5a0');if(candy){rect(-25,-19,9,7,'#f3b1a4');rect(16,-19,9,7,'#f3b1a4');rect(-32,-7,5,30,'#fff0d5');rect(27,-7,5,30,'#fff0d5');}else if(ice){rect(-33,-15,7,35,'#d9f5f7');rect(26,-15,7,35,'#d9f5f7');rect(-3,-29,6,12,'#e7fbff');}else{rect(-31,-11,7,9,'#fff8e8');rect(24,-11,7,9,'#fff8e8');rect(-2,-25,4,10,'#d9e8ef');}ctx.restore();}
+function drawDecor(d){if(['pine','candyTree','blossom'].includes(d.type))return drawTree(d.x,d.y,d.type,d.seed);if(['bush','cookieRock'].includes(d.type))return drawBush(d.x,d.y,d.type);if(['cottage','shop','cabin','ginger','candyHouse','cookieShop','glasshouse','icePalace','gazebo'].includes(d.type))return drawBuilding(d);ctx.save();ctx.translate(Math.round(d.x),Math.round(d.y));if(d.type==='bridge'){rect(-23,-5,46,13,world===1?'#c77b52':world===2?'#c5e9e9':'#a87550');rect(-23,-8,46,4,'#f6dfbd');for(let i=-17;i<22;i+=9)rect(i,-8,3,15,'#8b594b');}else if(d.type==='flower'){rect(-2,-3,4,8,'#477c51');rect(-5,-7,4,4,world===2?'#f3c3df':'#f7d46e');rect(2,-8,4,4,'#fff0cf');rect(-1,-12,4,4,'#f2a4bf');}ctx.restore();}
+function drawWorld(){let th=themes[world];rect(0,0,W*T,H*T,th.ground);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=((x*13+y*7+world*19)%11);if(v===0)tile(x,y,th.ground2);if(v===3)rect(x*T+8,y*T+9,3,3,world===1?'#f7d6b2':world===2?'#c7e8e6':'#b7d69b');if(world===0&&v===6)rect(x*T+21,y*T+5,3,3,'#e6f0d8');}
+// winding path with soft pixel edging
+for(let x=0;x<W;x++){let py=[16,17,16,18,17,16,18,17,16,17,18,16,17,16,18,17,16,18,17,16,17,18,16,17,18,16,17,16,18,17,16,17,18,17,16,18,17,16,18,17,16,17,18,16,17,16][x];for(let dy=-1;dy<=1;dy++){rect(x*T,(py+dy)*T,T,T,dy===0?th.path:th.path2);if((x+dy)%5===0)rect(x*T+9,(py+dy)*T+8,5,3,world===1?'#e8b98d':'#fff0d7');}}
+for(let y=0;y<H;y++){let px=[8,37,22][world]+Math.round(Math.sin(y*.43)*3);for(let dx=-1;dx<=1;dx++)rect((px+dx)*T,y*T,T,T,dx===0?th.path:th.path2);}
+// water ponds / streams in different silhouettes
+if(world===0){rect(2*T,23*T,8*T,3*T,'#65b9c8');rect(3*T,24*T,6*T,2*T,'#8bd7df');rect(30*T,3*T,9*T,2*T,'#65b9c8');rect(31*T,4*T,7*T,T,'#9de2e5');}
+if(world===1){rect(2*T,21*T,12*T,3*T,'#874b48');rect(3*T,22*T,10*T,T,'#b76a57');rect(31*T,4*T,11*T,3*T,'#874b48');rect(32*T,5*T,9*T,T,'#c47b64');for(let x=4;x<13;x+=2)rect(x*T,22*T+7,12,3,'#f4bb8b');}
+if(world===2){rect(3*T,22*T,10*T,5*T,'#579dbb');rect(4*T,23*T,8*T,3*T,'#9adce4');rect(30*T,3*T,10*T,5*T,'#579dbb');rect(31*T,4*T,8*T,3*T,'#b7e9e9');for(let i=0;i<6;i++)rect((5+i)*T,24*T+(i%2)*T,8,3,'#efffff');}
+for(const d of decor)drawDecor(d);
+// Festive lamps, garlands and seasonal accents distributed around trails
+for(let x=4;x<W-4;x+=6){let py=[16,17,16,18,17,16,18,17,16,17,18,16,17,16,18,17,16,18,17,16,17,18,16,17,18,16,17,16,18,17,16,17,18,17,16,18,17,16,18,17,16,17,18,16,17,16][x];rect(x*T+14,(py-2)*T+3,4,18,'#745348');rect(x*T+7,(py-2)*T,18,5,'#745348');rect(x*T+11,(py-2)*T+5,10,8,world===1?'#ff8a8a':world===2?'#d5a4f1':'#ffd77b');rect(x*T+14,(py-2)*T+6,4,5,'#fff2b4');}
+// atmospheric snow / sparkle particles
 }
-
-// Новогодний снег
-for (let i = 0; i < 35; i++) {
-  const snow = document.createElement('div');
-  snow.className = 'snow';
-  snow.textContent = '❄';
-  snow.style.left = Math.random() * 100 + 'vw';
-  snow.style.animationDuration = (4 + Math.random() * 7) + 's';
-  snow.style.animationDelay = (-Math.random() * 10) + 's';
-  snow.style.fontSize = (8 + Math.random() * 12) + 'px';
-  document.body.appendChild(snow);
-}
-</script>
-
-</body>
-</html>
-```
+function drawPlayer(){let x=Math.round(player.x),y=Math.round(player.y);ctx.save();ctx.translate(x,y);rect(-7,7,15,5,'#38555a66');rect(-6,-12,12,18,'#f1c69c');rect(-7,-17,14,9,'#704c42');rect(-8,-18,16,5,'#d94f68');rect(-5,-7,10,8,'#f7e8d0');rect(-5,-3,3,3,'#59444a');rect(3,-3,3,3,'#59444a');rect(-5,5,4,5,'#754d4a');rect(2,5,4,5,'#754d4a');rect(-9,-8,4,7,'#f1c69c');rect(6,-8,4,7,'#f1c69c');if(player.dir==='left')rect(-7,-4,3,3,'#59444a');if(player.dir==='right')rect(4,-4,3,3,'#59444a');ctx.restore();}
+function drawHeart(h,time){let bob=Math.sin(time/350+h.phase)*4,x=Math.round(h.x),y=Math.round(h.y+bob);ctx.save();ctx.translate(x,y);ctx.fillStyle='#ff648b';ctx.shadowColor='#ff8ba7';ctx.shadowBlur=13;ctx.beginPath();ctx.moveTo(0,8);ctx.bezierCurveTo(-22,-5,-13,-19,0,-9);ctx.bezierCurveTo(13,-19,22,-5,0,8);ctx.fill();ctx.shadowBlur=0;rect(-3,-7,4,4,'#fff4df');rect(6,-10,4,3,'#ffd3dd');ctx.restore();}
+function render(time){if(!active)return;let worldW=W*T,worldH=H*T;camera.x=Math.max(0,Math.min(worldW-vw/scale,player.x-vw/scale/2));camera.y=Math.max(0,Math.min(worldH-vh/scale,player.y-vh/scale/2));ctx.setTransform(dpr*scale,0,0,dpr*scale,-camera.x*dpr*scale,-camera.y*dpr*scale);drawWorld();for(const h of hearts)if(!found.includes(h.id))drawHeart(h,time);drawPlayer();ctx.setTransform(1,0,0,1,0,0);if(themes[world].snow){ctx.globalAlpha=.65;for(let i=0;i<45;i++){let x=((i*173+time*.018*(i%3+1))%(vw+40)),y=((i*97+time*.035*(i%4+1))%(vh+40));rect(x*dpr,y*dpr,2*dpr,2*dpr,'#fff');}ctx.globalAlpha=1;}requestAnimationFrame(render)}
+function updateHud(){let n=found.length;$('count').innerHTML='❤️ '+n+'/30<small>СОБРАНО СЕРДЕЧЕК</small><div class="progress"><i id="bar" style="width:'+(n/30*100)+'%"></i></div>';$('worldName').textContent=themes[Math.min(2,Math.floor(n/10))].name;}
+function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function showOnly(id){for(const s of ['startScreen','reasonScreen','collectionScreen','finalScreen'])$(s).classList.add('hidden');if(id)$(id).classList.remove('hidden')}
+function begin(){load();if(found.length===30){showOnly('finalScreen');$('hud').classList.add('hidden');$('controls').classList.add('hidden');$('letterWrap').classList.remove('hidden');$('letterText').textContent=letter;return;}world=Math.min(2,Math.floor(found.length/10));if(!Number.isFinite(player.x)||!Number.isFinite(player.y))player={x:W*T/2,y:H*T/2,speed:2.5,dir:'down',step:0};buildWorld();active=true;showOnly(null);$('hud').classList.remove('hidden');$('controls').classList.remove('hidden');updateHud();resize();requestAnimationFrame(render);}
+function switchWorld(){let next=Math.floor(found.length/10);if(next>world&&next<3){world=next;player.x=W*T/2;player.y=H*T/2;buildWorld();showToast(next===1?'✨ Добро пожаловать в Пряничное королевство!':'❄️ Ты попал в Волшебный зимний сад!');}save();updateHud();if(found.length===30){active=false;$('hud').classList.add('hidden');$('controls').classList.add('hidden');showOnly('finalScreen');}}
+function findNearest(){let best=null,dist=58;for(const h of hearts){if(found.includes(h.id))continue;let d=Math.hypot(h.x-player.x,h.y-player.y);if(d<dist){dist=d;best=h;}}return best;}
+function interact(){if(!active)return;let h=findNearest();if(!h){showToast('Подойди поближе к сердечку 💗');return;}found.push(h.id);save();$('reasonNum').textContent='ПРИЧИНА №'+(h.id+1);$('reasonText').textContent=reasons[h.id];$('reasonScreen').dataset.id=h.id;active=false;$('controls').classList.add('hidden');showOnly('reasonScreen');}
+function move(dt){if(!active)return;let dx=0,dy=0;if(keys.left||keys.ArrowLeft||keys.a||keys.A)dx--;if(keys.right||keys.ArrowRight||keys.d||keys.D)dx++;if(keys.up||keys.ArrowUp||keys.w||keys.W)dy--;if(keys.down||keys.ArrowDown||keys.s||keys.S)dy++;if(dx||dy){let len=Math.hypot(dx,dy);dx/=len;dy/=len;let speed=player.speed*Math.min(1.7,dt/16.67);let nx=player.x+dx*speed,ny=player.y+dy*speed;if(!blockedAt(nx+Math.sign(dx)*8,player.y))player.x=nx;if(!blockedAt(player.x,ny+Math.sign(dy)*8))player.y=ny;player.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');player.step+=dt;}
+near=findNearest();$('hint').classList.toggle('hidden',!near);if(near)$('hint').textContent='♡ Рядом спрятано сердечко — нажми «НАЙТИ»';save();}
+let last=0;function loop(t){let dt=Math.min(40,t-last||16);last=t;move(dt);requestAnimationFrame(loop)}
+// Original opening: slide 1 -> slide 2 -> the 30-heart adventure.
+const introLayer=document.getElementById('introLayer');
+document.getElementById('introStartBtn').addEventListener('click',()=>introLayer.classList.add('showSecond'));
+function launchAdventure(){introLayer.classList.add('hidden');begin();}
+document.getElementById('introReadyBtn').addEventListener('click',launchAdventure);
+for(let i=0;i<24;i++){const flake=document.createElement('div');flake.className='introSnow';flake.textContent='❄';flake.style.left=(Math.random()*100)+'vw';flake.style.animationDuration=(5+Math.random()*8)+'s';flake.style.animationDelay=(-Math.random()*10)+'s';flake.style.fontSize=(8+Math.random()*12)+'px';document.getElementById('finalScreen').appendChild(flake);}
+// Snow from the original romantic intro and the final slide.
+for(let i=0;i<35;i++){const flake=document.createElement('div');flake.className='introSnow';flake.textContent='❄';flake.style.left=(Math.random()*100)+'vw';flake.style.animationDuration=(4+Math.random()*7)+'s';flake.style.animationDelay=(-Math.random()*10)+'s';flake.style.fontSize=(8+Math.random()*12)+'px';introLayer.appendChild(flake);}
+// Надёжный запуск в обычном браузере и внутри Telegram WebView.
+const startButton=$('startBtn');
+let startRequested=false;
+function requestStart(e){if(e){e.preventDefault();e.stopPropagation();}if(startRequested||active)return;startRequested=true;startButton.disabled=true;startButton.textContent='Загружаем волшебный мир…';try{begin();}catch(err){console.error('Не удалось запустить игру:',err);startRequested=false;startButton.disabled=false;startButton.textContent='Начать приключение ✨';showToast('Не удалось загрузить игру. Обнови страницу и попробуй ещё раз.');}}
+startButton.addEventListener('click',requestStart);
+startButton.addEventListener('touchend',e=>{if(!startRequested)requestStart(e);},{passive:false});$('findBtn').addEventListener('click',interact);$('reasonOk').addEventListener('click',()=>{showOnly(null);active=true;$('controls').classList.remove('hidden');switchWorld();if(active)requestAnimationFrame(render);});$('collectionBtn').addEventListener('click',()=>{active=false;$('controls').classList.add('hidden');$('collectionSummary').textContent=found.length+' из 30 сердечек уже найдены';$('collectionList').innerHTML=reasons.map((r,i)=>'<div style="padding:6px 2px;border-bottom:1px solid #e2c8ad;color:'+(found.includes(i)?'#a74363':'#ad9b8b')+'">'+(found.includes(i)?'💗':'🔒')+' '+(i+1)+'. '+(found.includes(i)?escapeHtml(r):'Ещё не найдено')+'</div>').join('');showOnly('collectionScreen')});$('collectionClose').addEventListener('click',()=>{showOnly(null);active=true;$('controls').classList.remove('hidden');requestAnimationFrame(render)});$('letterBtn').addEventListener('click',()=>{$('letterWrap').classList.remove('hidden');$('letterBtn').classList.add('hidden')});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;const down=e=>{e.preventDefault();keys[d]=true},up=e=>{e.preventDefault();keys[d]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)});
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '||e.key==='Enter')interact()});window.addEventListener('keyup',e=>keys[e.key]=false);window.addEventListener('blur',()=>{keys={};save(true)});window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});window.addEventListener('pagehide',()=>save(true));resize();requestAnimationFrame(loop);
+})();
+</script></body></html> 
